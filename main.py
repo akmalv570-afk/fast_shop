@@ -1,16 +1,17 @@
-# This is a sample Python script.
-
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
-
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+import uvicorn
+from fastapi import FastAPI
+from items_views import router as items_router
+from users.router import router as users_router
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+app = FastAPI()
+app.include_router(items_router)
+app.include_router(users_router)
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+@app.get("/")
+def hello_world():
+    return "Hello World"
+
+
+if __name__ == "__main__":
+    uvicorn.run("main:app", reload=True, host="localhost", port=8001)
